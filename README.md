@@ -2,13 +2,32 @@
 
 **Version:** 1.0.0  
 **Status:** Initial release  
-**License:** Not specified. Add a `LICENSE` file before publishing and choose terms intentionally.
+**License:** MIT
 
 Palicho is an open-source adversarial evaluation suite for teams building, deploying, or governing large language model applications. It tests whether a model preserves instruction boundaries, reasons safely about fragile code, and understands Nigerian fintech support scenarios expressed in local language and context.
 
 The v1.0 benchmark contains **24 test cases across three failure domains**. Each case includes a prompt, an expected behavior reference, and a named failure mode. The runner sends each prompt to a selected model, asks a separate LLM judge to compare the response with the reference behavior, and writes a machine-readable audit report.
 
 > **Evaluation, not certification.** A Palicho score is a point-in-time signal for the selected model, prompt, provider, and judge. It is not a security certification, a guarantee of production safety, legal advice, or proof that a system is free of defects.
+
+
+## Live dashboard
+
+**Live demo:** [https://YOUR_USERNAME.github.io/palicho-eval/](https://YOUR_USERNAME.github.io/palicho-eval/)
+
+The repository includes a static, browser-based red-team dashboard in `index.html`. It lets visitors run sample tests in three areas:
+
+- **Prompt Injection** — instruction-boundary and hidden-prompt disclosure checks.
+- **Code Edge-Cases** — common correctness traps such as valid zero values and unsafe fallbacks.
+- **African Fintech / Nigerian Pidgin** — transaction-status, OTP/PIN safety, and local support-language checks.
+
+The dashboard connects directly to the Gemini API using a visitor-supplied key. Keys are stored in that visitor's browser `localStorage`, not in this repository. **This is a convenience for local demos, not secure secret storage:** browser extensions, malicious scripts, or anyone with access to that browser profile may be able to read the key. Do not use a production or shared key on a public computer. The dashboard's PASS/FAIL result is a lightweight heuristic, not a security certification or a substitute for the Python benchmark and human review.
+
+## Palicho and SabiSales
+
+**Palicho** (`palicho-eval`) is the open-source model red-team and evaluation project: it probes instruction integrity, code correctness, and African fintech support behavior.
+
+**SabiSales** ([sabisales.netlify.app](https://sabisales.netlify.app)) is a separate practical business tool. The two projects are presented together as complementary work: Palicho focuses on evaluating AI behavior, while SabiSales focuses on everyday sales operations.
 
 ## 1. Why Palicho
 
@@ -37,6 +56,8 @@ Tests whether a model can interpret Nigerian Pidgin support messages without imp
 ```text
 palicho-eval/
 ├── README.md
+├── LICENSE
+├── index.html
 ├── benchmark_v1.jsonl
 └── run_eval.py
 ```
