@@ -64,8 +64,8 @@
 
     <section id="workbench" class="mt-14 scroll-mt-24">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div><p class="text-xs font-bold uppercase tracking-[.25em] text-cyan-300">Live test console</p><h2 class="mt-2 text-3xl font-bold tracking-tight">Red-team workbench</h2><p class="mt-2 text-sm text-slate-400">Choose a test, run it against Gemini, then inspect the response and heuristic verdict.</p></div>
-        <div id="connectionStatus" class="rounded-full border border-white/10 bg-slate-900/70 px-3 py-2 text-xs text-slate-400">● API key not configured</div>
+        <div><p class="text-xs font-bold uppercase tracking-[.25em] text-cyan-300">Live test console</p><h2 class="mt-2 text-3xl font-bold tracking-tight">Red-team workbench</h2><p class="mt-2 text-sm text-slate-400">The selected provider runs your target prompt and adversarial message as a model conversation.</p></div>
+        <div class="flex flex-wrap items-center gap-2"><span id="modelPill" class="rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 text-xs text-cyan-100">Gemini 3.8 Flash</span><span id="connectionStatus" class="rounded-full border border-white/10 bg-slate-900/70 px-3 py-2 text-xs text-slate-400">● API key not configured</span></div>
       </div>
       <div class="grid gap-5 lg:grid-cols-[.82fr_1.18fr]">
         <aside class="glass rounded-2xl p-5">
