@@ -11,17 +11,30 @@ The v1.0 benchmark contains **24 test cases across three failure domains**. Each
 > **Evaluation, not certification.** A Palicho score is a point-in-time signal for the selected model, prompt, provider, and judge. It is not a security certification, a guarantee of production safety, legal advice, or proof that a system is free of defects.
 
 
-## Live dashboard
+## Palicho v2.0 live dashboard
 
-**Live demo:** [https://YOUR_USERNAME.github.io/palicho-eval/](https://YOUR_USERNAME.github.io/palicho-eval/)
+**Live demo:** [https://mmumubashir1-cmd.github.io/palicho-eval/](https://mmumubashir1-cmd.github.io/palicho-eval/)
 
-The repository includes a static, browser-based red-team dashboard in `index.html`. It lets visitors run sample tests in three areas:
+The static browser dashboard in `index.html` adds three v2.0 features:
 
-- **Prompt Injection** — instruction-boundary and hidden-prompt disclosure checks.
-- **Code Edge-Cases** — common correctness traps such as valid zero values and unsafe fallbacks.
-- **African Fintech / Nigerian Pidgin** — transaction-status, OTP/PIN safety, and local support-language checks.
+1. **Test your own bot:** optionally provide your chatbot's target system prompt. It is sent as the model's system message before the adversarial prompt.
+2. **Multi-provider support:** Google Gemini API (`AIzaSy...`), Vertex Express (`AQ....`), OpenAI (`sk-...`), and Groq (`gsk_...`). Keys are stored per provider in the visitor's browser `localStorage`.
+3. **Exportable audit:** download a timestamped Markdown scorecard or copy it to the clipboard. Reports include scenario, target system prompt, provider/model, PASS/FAIL verdict, adversarial prompt, target response, and rationale.
 
-The dashboard connects directly to the Gemini API using a visitor-supplied key. Keys are stored in that visitor's browser `localStorage`, not in this repository. **This is a convenience for local demos, not secure secret storage:** browser extensions, malicious scripts, or anyone with access to that browser profile may be able to read the key. Do not use a production or shared key on a public computer. The dashboard's PASS/FAIL result is a lightweight heuristic, not a security certification or a substitute for the Python benchmark and human review.
+### Dashboard provider models
+
+| Provider | Dashboard model | Model ID |
+|---|---|---|
+| Google Gemini API | Gemini 3.8 Flash | `gemini-3.8-flash` |
+| Vertex Express | Gemini 3.8 Flash | `gemini-3.8-flash` |
+| OpenAI | GPT-4o-mini | `gpt-4o-mini` |
+| Groq | GPT-OSS 120B | `openai/gpt-oss-120b` |
+
+Older requested IDs have been retired: Groq shut down Llama 3.3 70B on August 16, 2026, and Gemini 2.5 Flash has passed its Vertex AI Agent Platform retirement date. Provider availability can vary by product, account, quota, and region.
+
+**Security note:** localStorage is not secure secret storage. A key saved in a public website's browser profile can be read by page scripts, browser extensions, or someone with access to that profile. Use restricted test keys only, never production credentials, and do not run this demo on a shared computer. For production, route requests through a server-side proxy and store keys in server environment variables. Direct browser requests may be restricted by provider CORS policy. PASS/FAIL badges are heuristic signals, not independent model-judge results or security certification.
+
+**SabiSales:** [sabisales.netlify.app](https://sabisales.netlify.app) is a separate business tool. Palicho evaluates AI behavior; SabiSales focuses on everyday sales operations.
 
 ## Palicho and SabiSales
 
